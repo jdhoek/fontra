@@ -55,12 +55,14 @@ export class SceneController {
     fontController,
     canvasController,
     applicationSettingsController,
-    visualizationLayersSettings
+    visualizationLayersSettings,
+    editor
   ) {
     this.canvasController = canvasController;
     this.applicationSettings = applicationSettingsController.model;
     this.fontController = fontController;
     this.autoViewBox = true;
+    this.editor = editor;
 
     this.setupSceneSettings();
     this.sceneSettings = this.sceneSettingsController.model;
@@ -854,7 +856,15 @@ export class SceneController {
 
   async handleDrag(eventStream, initialEvent) {
     if (this.selectedTool) {
-      await this.selectedTool.handleDrag(eventStream, initialEvent);
+      if (initialEvent.button === 1 && this.selectedTool.identifier !== "hand-tool") {
+        // Middle mouse-button drag.
+        let currentTool = this.selectedTool.identifier;
+        this.editor.setSelectedTool("hand-tool");
+        await this.selectedTool.handleDrag(eventStream, initialEvent);
+        this.editor.setSelectedTool(currentTool);
+      } else {
+        await this.selectedTool.handleDrag(eventStream, initialEvent);
+      }
     }
   }
 

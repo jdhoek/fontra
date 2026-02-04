@@ -147,7 +147,8 @@ export class EditorController extends ViewController {
       this.fontController,
       canvasController,
       applicationSettingsController,
-      this.visualizationLayersSettings
+      this.visualizationLayersSettings,
+      this
     );
 
     this.sceneSettingsController = this.sceneController.sceneSettingsController;
